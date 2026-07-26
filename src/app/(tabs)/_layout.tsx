@@ -71,7 +71,7 @@ const DrawerContent = (props: DrawerContentComponentProps) => {
 
                 <TouchableOpacity style={styles.menuItem}>
                     <View style={styles.iconContainer}>
-                        <Ionicons name="people-outline" size={22} color="#5a8fbb" />
+                        <Ionicons name="people-outline" size={22} color="#9e9ea0" />
                     </View>
                     <Text style={styles.menuText}>People Nearby</Text>
                 </TouchableOpacity>
@@ -116,7 +116,7 @@ const DrawerContent = (props: DrawerContentComponentProps) => {
                 borderTopColor: '#e0e0e0',
                 alignItems: 'flex-start',
             }}>
-                <Text style={{color: '#999', fontSize: 12}}>Version 4.1.2</Text>
+                <Text style={{color: '#999', fontSize: 12}}>MaltsevGram 2026 Version 1.0.0</Text>
             </View>
         </View>
     )
