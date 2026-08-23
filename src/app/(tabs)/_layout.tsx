@@ -1,29 +1,101 @@
 import { Tabs } from "expo-router";
+import { Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { Drawer, DrawerContentComponentProps, DrawerContentScrollView, DrawerItemList } from "expo-router/drawer";
 import Entypo from '@expo/vector-icons/Entypo';
-import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
-const TabLayout = () =>{
+
+const DrawerContent = (props: DrawerContentComponentProps)=>{
     return(
-        <Tabs screenOptions={{
-            tabBarActiveTintColor:'#91345b',
-            headerStyle:{
-                backgroundColor:'#f3f3f3'
-            }
-        }}>
-            <Tabs.Screen name="index"
-                options={{
-                    title:'Home',
-                    tabBarIcon:({color})=><Entypo name="home" size={24} color={color} />
-                }}
-            />
-            <Tabs.Screen name="homework"
-                options={{
-                    title:'Homework',
-                    tabBarIcon:({color})=><FontAwesome5 name="traffic-light" size={24} color={color} />
-                }}
-            />
-        </Tabs>
+        
+        <View style={{flex:1, marginTop: 60, marginBottom: 60, padding: 5}}>
+            <DrawerContentScrollView {...props} contentContainerStyle={{paddingTop:0}}>
+                <DrawerItemList{...props}/>
+            </DrawerContentScrollView>
+            <Text>React Native Lessons</Text>
+            <Text>2026</Text>
+            <Text></Text>
+        </View>
     )
 }
+
+const TabLayout = () => {
+    return (
+         <SafeAreaProvider>
+        <GestureHandlerRootView style={{flex: 1}}>
+            <Drawer
+            drawerContent={(props)=><DrawerContent {...props}/>}
+            screenOptions={{
+                swipeEnabled: true,
+                swipeEdgeWidth: 100,
+                headerShown: false,
+                drawerStyle:{
+                    backgroundColor: '#fff',
+                    width: '70%',
+                    // borderWidth: 0,
+                    borderColor: "#1f1f1f",
+                    borderRadius: 0,
+                    borderTopRightRadius: 0,
+                    borderBottomRightRadius: 0,
+                    padding: 0,
+                    margin: 0
+                },
+                drawerActiveTintColor: '#4b182d',
+                drawerActiveBackgroundColor: '#f19ec2',
+                drawerItemStyle:{
+                    borderRadius: 0,
+                    margin: 0
+                }
+            }}
+            >
+                <Drawer.Screen
+                    name="contacts"
+                    options={{
+                        drawerLabel:'Contacts',
+                        drawerIcon: ({color, size})=> <FontAwesome6 name="contact-book" size={size} color={color} />
+                    }}
+                />
+            </Drawer>
+        </GestureHandlerRootView>
+        </SafeAreaProvider>
+        // <Tabs screenOptions={{
+        //     tabBarActiveTintColor: '#91345b',
+        //     headerStyle: {
+        //         backgroundColor: '#f3f3f3'
+        //     }
+        // }}>
+        //     <Tabs.Screen name="index"
+        //         options={{
+        //             title: 'Home',
+        //             tabBarIcon: ({ color }) => <Entypo name="home" size={24} color={color} />
+        //         }}
+        //     />
+        //     <Tabs.Screen name="lists"
+        //         options={{
+        //             title: 'Lists',
+        //             tabBarIcon: ({ color }) => <FontAwesome name="list" size={24} color={color} />
+        //         }}
+        //     />
+        //     <Tabs.Screen name="media"
+        //         options={{
+        //             title: 'Media',
+        //             tabBarIcon: ({ color }) => <MaterialCommunityIcons name="multimedia" size={24} color={color} />
+        //         }}
+        //     />
+        //     <Tabs.Screen name="animation"
+        //         options={{
+        //             title: 'Animation',
+        //             tabBarIcon: ({ color }) => <MaterialCommunityIcons name="animation" size={24} color={color} />
+        //         }}
+        //     />
+        // </Tabs>
+    )
+}
+
 
 export default TabLayout;
