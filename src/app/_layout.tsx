@@ -1,16 +1,22 @@
-import { View, Text } from "react-native"
+import { View, Text, ActivityIndicator } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Stack } from "expo-router";
+import { Redirect, Slot, useRouter, useSegments } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { useEffect } from "react";
 
-const RootLayout = ()=>{
-    return(
+// import "../global.css";
+
+
+
+const RootLayout = () => {
+    return (
+        <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
-                <Stack>
-                    <Stack.Screen name="(tabs)" options={{headerShown:false}}/>
-                </Stack>
+                <Slot>
+                </Slot>
             </SafeAreaProvider>
-            
+        </GestureHandlerRootView>
     )
 }
 
